@@ -28,7 +28,7 @@ Two flags turn a `forbidden` rule into a different check:
 
 | Flag | A violation is |
 | --- | --- |
-| `circular: true` | a cycle that passes through a `from` module. |
+| `circular: true` | a cycle that passes through a `from` module. Never violated under `--no-cycles`, which skips cycle detection. |
 | `orphan: true` | a `from` module with no dependencies and no dependents. |
 
 ## Rule fields

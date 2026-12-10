@@ -48,17 +48,14 @@ class RuleEngine:
         from_matcher = PathMatcherCompiled(rule.from_)
         to_matcher = PathMatcherCompiled(rule.to)
 
-        # Handle circular dependency rules
-        if rule.circular and cycles:
-            self._check_circular_forbidden(rule, from_matcher, cycles, result)
+        if rule.circular:
+            self._check_circular_forbidden(rule, from_matcher, cycles or [], result)
             return
 
-        # Handle orphan rules
         if rule.orphan:
             self._check_orphan_forbidden(rule, from_matcher, result)
             return
 
-        # Regular dependency rules
         for module in self._graph.all_modules():
             if self._is_excluded(module.path):
                 continue

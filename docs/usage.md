@@ -56,7 +56,7 @@ repos:
 ```
 
 The hook runs `gdcruiser . --no-cycles` when a `.gd` or `.tscn` file changes, so it checks rules
-but not cycles. Extra arguments go in `args`:
+but not cycles; `circular` rules report nothing there. Extra arguments go in `args`:
 
 ```yaml
       - id: gdcruiser
