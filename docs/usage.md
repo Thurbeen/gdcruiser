@@ -15,7 +15,7 @@ gdcruiser [-h] [-f {text,json,dot,mermaid}] [-o FILE] [--no-cycles] [-v]
 | `--config FILE` | Use this config file (`.json` or `pyproject.toml`) instead of discovering one. See [rules](rules.md). |
 | `--validate-config` | Check the config, print the rule counts and exit. |
 | `--ignore-rules` | Do not evaluate rules. |
-| `--exclude PATTERN` | Leave out every file whose `res://` path matches this regex. Repeatable; adds to `options.exclude` in the config. |
+| `--exclude PATTERN` | Leave out of the scan every file whose `res://` path matches this regex. Repeatable. Rules still check dependencies that point at those files; `options.exclude` in the config skips those too. |
 | `--cache` | Reuse parse results from `.gdcruiser_cache.json` in the project. |
 | `--cache-file FILE` | Use `FILE` as the cache. Turns `--cache` on. |
 | `-v`, `--verbose` | Print file counts, cache hits and rule counts. |
@@ -25,7 +25,7 @@ gdcruiser [-h] [-f {text,json,dot,mermaid}] [-o FILE] [--no-cycles] [-v]
 | Code | When |
 | --- | --- |
 | `0` | No cycle and no `error`-severity violation. `warn` and `info` violations do not fail the run. |
-| `1` | A cycle was found (unless `--no-cycles`), a rule with severity `error` was violated, the config is invalid, or the path does not exist. |
+| `1` | A cycle was found (unless `--no-cycles`), a rule with severity `error` was violated, the config is invalid, or the path is missing or not a directory. |
 
 ## Examples
 

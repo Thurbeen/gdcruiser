@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
   <title id="title">How gdcruiser analyzes a project</title>
-  <desc id="desc">The scanner finds .gd, .tscn and .tres files in the Godot project. The parsers turn each file into a module, registering and resolving class names and autoloads in the symbol table, and optionally reusing the parse cache. The modules form the dependency graph. The cycle detector and the rule engine, fed by the config file, check the graph. A formatter writes text, JSON, DOT or Mermaid, and the exit code reports cycles and rule errors.</desc>
+  <desc id="desc">The scanner finds .gd, .tscn and .tres files in the Godot project. The parsers turn each file into a module, registering and resolving class names and autoloads in the symbol table, and optionally reusing the parse cache. The modules form the dependency graph. The cycle detector and the rule engine, fed by the config file, check the graph. A formatter writes text, JSON, DOT or Mermaid.</desc>
   <style>
     .box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
     .opt { fill: none; stroke: #d0d7de; stroke-width: 1.2; stroke-dasharray: 4 3; }
