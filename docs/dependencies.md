@@ -23,14 +23,14 @@ one file gives one `class_ref` edge, at its first line.
 
 ## Scenes (`.tscn`)
 
-Each `[ext_resource]` whose path ends in `.gd` becomes a `scene_script` edge. Other resources a
-scene uses are not followed.
+Each `path="res://….gd"` in the scene, as in an `[ext_resource]` line, becomes a `scene_script`
+edge. Other resources a scene uses are not followed.
 
 ## Resources (`.tres`)
 
 - `script_class="HealSkill"` in the `[gd_resource]` header registers the resource under that
   class name.
-- Each `[ext_resource path="res://…"]` becomes an edge: `scene_script` when it points at a `.gd`
+- Each `path="res://…"`, as in an `[ext_resource]` line, becomes an edge: `scene_script` when it points at a `.gd`
   file, `resource_ref` otherwise. Rules can then constrain the data layer too.
 
 ## Autoloads (`project.godot`)

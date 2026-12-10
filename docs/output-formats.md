@@ -14,8 +14,8 @@ part of that graph:
 
 ## text
 
-Counts, then cycles, then each module with its dependencies as `type: target:line`, then
-warnings and rule violations when there are any.
+Counts, then cycles, then each module with its dependencies as `type: target:line`, then rule
+violations, warnings and errors when there are any.
 
 ```text
 ============================================================
@@ -75,8 +75,8 @@ evaluated.
 
 ## dot
 
-A left-to-right GraphViz digraph. Nodes show the class name over the file; nodes in a cycle are
-filled red and cycle edges are red and thick.
+A left-to-right GraphViz digraph. Node labels hold the class name and the file; nodes in a cycle
+are filled red and cycle edges are red and thick.
 
 ```bash
 gdcruiser . -f dot -o deps.dot
@@ -87,8 +87,11 @@ dot -Tsvg deps.dot -o deps.svg
 digraph dependencies {
     rankdir=LR;
     node [shape=box, fontname="monospace"];
-    "res://player.gd" [label="Player\nplayer.gd"];
-    "res://base_entity.gd" [label="BaseEntity\nbase_entity.gd"];
+    edge [fontname="monospace", fontsize=10];
+
+    "res://player.gd" [label="Player\\nplayer.gd"];
+    "res://base_entity.gd" [label="BaseEntity\\nbase_entity.gd"];
+
     "res://player.gd" -> "res://base_entity.gd" [label="extends"];
 }
 ```

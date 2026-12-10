@@ -13,8 +13,8 @@ The first one found wins:
 4. `pyproject.toml` in the project root, when it has a `[tool.gdcruiser]` table or a
    `[[tool.gdcruiser.…]]` array.
 
-Check it with `gdcruiser . --validate-config`. Unknown keys and unknown severities are reported
-as warnings and ignored.
+Check it with `gdcruiser . --validate-config`. Unknown keys are ignored with a warning; an
+unknown severity falls back to `error`, with a warning.
 
 ## Rule types
 
@@ -45,8 +45,8 @@ Two flags turn a `forbidden` rule into a different check:
 Patterns are Python regexes matched with `re.search` against the `res://` path, so `ui/`
 matches `res://scenes/ui/menu.gd`. An empty `from` or `to` matches every module.
 
-`options.exclude` is a list of regexes; matching files are left out of the analysis, as with
-`--exclude`.
+`options.exclude` is a list of regexes. Matching files are left out of the analysis, and rules
+skip dependencies that point at them. `--exclude` on the command line only does the first.
 
 ## Examples
 
