@@ -46,3 +46,27 @@ def test_dot_label_joins_class_name_and_path_with_a_dot_newline(tmp_path, capsys
     _, out = _run(capsys, str(project), "-f", "dot")
 
     assert '[label="Player\\nplayer.gd"]' in out
+
+
+def test_cli_exclude_applies_to_rules(tmp_path, capsys):
+    project = _project(
+        tmp_path,
+        {
+            "game/main.gd": 'var lib = preload("res://addons/lib.gd")\n',
+            "addons/lib.gd": "extends Node\n",
+        },
+        {
+            "forbidden": [
+                {
+                    "name": "no-addons",
+                    "from": {"path": "game/"},
+                    "to": {"path": "addons/"},
+                }
+            ]
+        },
+    )
+
+    code, out = _run(capsys, str(project), "-f", "json", "--exclude", "addons")
+
+    assert json.loads(out)["rules"]["violations"] == []
+    assert code == 0

@@ -15,7 +15,7 @@ gdcruiser [-h] [-f {text,json,dot,mermaid}] [-o FILE] [--no-cycles] [-v]
 | `--config FILE` | Use this config file (`.json` or `pyproject.toml`) instead of discovering one. See [rules](rules.md). |
 | `--validate-config` | Check the config, print the rule counts and exit. |
 | `--ignore-rules` | Do not evaluate rules. |
-| `--exclude PATTERN` | Leave out of the scan every file whose `res://` path matches this regex. Repeatable. Rules still check dependencies that point at those files; `options.exclude` in the config skips those too. |
+| `--exclude PATTERN` | Leave out of the scan every file whose `res://` path matches this regex. Repeatable. Rules skip dependencies that point at those files. |
 | `--cache` | Reuse parse results from `.gdcruiser_cache.json` in the project. |
 | `--cache-file FILE` | Use `FILE` as the cache. Turns `--cache` on. |
 | `-v`, `--verbose` | Print file counts, cache hits and rule counts. |

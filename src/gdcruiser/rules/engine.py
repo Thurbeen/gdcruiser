@@ -11,10 +11,16 @@ from .models import RuleCheckResult, Violation
 class RuleEngine:
     """Evaluates rules against a dependency graph."""
 
-    def __init__(self, config: Config, graph: DependencyGraph) -> None:
+    def __init__(
+        self,
+        config: Config,
+        graph: DependencyGraph,
+        exclude: list[str] | None = None,
+    ) -> None:
         self._config = config
         self._graph = graph
-        self._exclude_patterns = [re.compile(p) for p in config.options.exclude]
+        patterns = config.options.exclude if exclude is None else exclude
+        self._exclude_patterns = [re.compile(p) for p in patterns]
 
     def check_all(self, cycles: list[list[str]] | None = None) -> RuleCheckResult:
         """Check all rules and return violations."""
