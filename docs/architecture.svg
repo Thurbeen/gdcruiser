@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+  <title id="title">How gdcruiser analyzes a project</title>
+  <desc id="desc">The scanner finds .gd, .tscn and .tres files in the Godot project. The parsers turn each file into a module, registering and resolving class names and autoloads in the symbol table, and optionally reusing the parse cache. The modules form the dependency graph. The cycle detector and the rule engine, fed by the config file, check the graph. A formatter writes text, JSON, DOT or Mermaid, and the exit code reports cycles and rule errors.</desc>
+  <style>
+    .box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .opt { fill: none; stroke: #d0d7de; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .icon { fill: none; stroke: #0969da; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .name { fill: #1f2328; font-weight: 600; }
+    .mod { fill: #57606a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+    .note { fill: #57606a; font-size: 11.5px; }
+    .edge { stroke: #8c959f; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    .both { marker-start: url(#arrow); }
+    .head { fill: #8c959f; }
+    .lbl { fill: #57606a; font-size: 11px; text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #161b22; stroke: #30363d; }
+      .opt { stroke: #3d444d; }
+      .icon { stroke: #4493f8; }
+      .name { fill: #e6edf3; }
+      .mod, .note, .lbl { fill: #9198a1; }
+      .edge { stroke: #6e7681; }
+      .head { fill: #6e7681; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <symbol id="folder" viewBox="0 0 24 24"><path class="icon" d="M3 6.5 a1.5 1.5 0 0 1 1.5 -1.5 h4.5 l2 2.5 h8.5 a1.5 1.5 0 0 1 1.5 1.5 v9.5 a1.5 1.5 0 0 1 -1.5 1.5 h-15 a1.5 1.5 0 0 1 -1.5 -1.5 z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle class="icon" cx="10.5" cy="10.5" r="6"/><path class="icon" d="M15 15 L20.5 20.5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path class="icon" d="M8.5 7 L3.5 12 L8.5 17 M15.5 7 L20.5 12 L15.5 17 M13.5 5 L10.5 19"/></symbol>
+    <symbol id="table" viewBox="0 0 24 24"><rect class="icon" x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path class="icon" d="M3.5 9.5 h17 M3.5 14.5 h17 M10 9.5 v10"/></symbol>
+    <symbol id="disk" viewBox="0 0 24 24"><ellipse class="icon" cx="12" cy="6" rx="7.5" ry="2.8"/><path class="icon" d="M4.5 6 v12 a7.5 2.8 0 0 0 15 0 v-12 M4.5 12 a7.5 2.8 0 0 0 15 0"/></symbol>
+    <symbol id="graph" viewBox="0 0 24 24"><circle class="icon" cx="6" cy="6" r="2.5"/><circle class="icon" cx="18" cy="8" r="2.5"/><circle class="icon" cx="9" cy="18" r="2.5"/><path class="icon" d="M8.4 6.4 L15.5 7.6 M6.8 8.4 L8.3 15.6 M16.3 10 L10.8 16.3"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path class="icon" d="M12 3 L19.5 6 v5.5 c0 4.5 -3.2 8 -7.5 9.5 c-4.3 -1.5 -7.5 -5 -7.5 -9.5 v-5.5 z M8.8 12 l2.3 2.3 l4.2 -4.5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path class="icon" d="M6 3 h8 l4.5 4.5 v13.5 h-12.5 z M14 3 v4.5 h4.5 M9 12.5 h6 M9 16 h6"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect class="icon" x="3" y="4.5" width="18" height="15" rx="2"/><path class="icon" d="M7 9.5 l3 2.5 l-3 2.5 M12.5 15 h4.5"/></symbol>
+  </defs>
+
+  <path class="edge" d="M170 70 H198"/>
+  <path class="edge" d="M370 70 H398"/>
+  <path class="edge" d="M590 70 H628"/>
+  <path class="edge both" d="M495 102 V178"/>
+  <text class="lbl" x="540" y="137">register</text>
+  <text class="lbl" x="540" y="151">resolve</text>
+  <path class="edge both" d="M272 210 C345 210 340 90 398 90"/>
+  <text class="lbl" x="318" y="150" style="text-anchor:end">unchanged files</text>
+  <path class="edge" d="M730 102 V178"/>
+  <path class="edge" d="M730 268 V244"/>
+  <path class="edge" d="M630 225 H610 V295 H592"/>
+
+  <g transform="translate(20 38)">
+    <rect class="box" width="150" height="64" rx="10"/>
+    <use href="#folder" x="12" y="20" width="24" height="24"/>
+    <text class="name" x="46" y="29">Godot project</text>
+    <text class="note" x="46" y="46">project.godot</text>
+  </g>
+  <g transform="translate(200 38)">
+    <rect class="box" width="170" height="64" rx="10"/>
+    <use href="#search" x="12" y="20" width="24" height="24"/>
+    <text class="name" x="46" y="29">Scanner</text>
+    <text class="mod" x="46" y="46">scanner.py</text>
+  </g>
+  <g transform="translate(400 38)">
+    <rect class="box" width="190" height="64" rx="10"/>
+    <use href="#code" x="12" y="20" width="24" height="24"/>
+    <text class="name" x="46" y="29">Parsers</text>
+    <text class="mod" x="46" y="46">parser/</text>
+  </g>
+  <g transform="translate(630 38)">
+    <rect class="box" width="200" height="64" rx="10"/>
+    <use href="#graph" x="12" y="20" width="24" height="24"/>
+    <text class="name" x="46" y="29">Dependency graph</text>
+    <text class="mod" x="46" y="46">graph/</text>
+  </g>
+
+  <g transform="translate(102 178)">
+    <rect class="opt" width="170" height="64" rx="10"/>
+    <use href="#disk" x="12" y="20" width="24" height="24"/>
+    <text class="name" x="46" y="29">Parse cache</text>
+    <text class="mod" x="46" y="46">cache.py</text>
+  </g>
+  <g transform="translate(400 178)">
+    <rect class="box" width="190" height="64" rx="10"/>
+    <use href="#table" x="12" y="20" width="24" height="24"/>
+    <text class="name" x="46" y="29">Symbol table</text>
+    <text class="mod" x="46" y="46">symbols/</text>
+  </g>
+  <g transform="translate(630 178)">
+    <rect class="box" width="200" height="64" rx="10"/>
+    <use href="#shield" x="12" y="20" width="24" height="24"/>
+    <text class="name" x="46" y="29">Cycles + rules</text>
+    <text class="mod" x="46" y="46">graph/cycles.py rules/</text>
+  </g>
+
+  <g transform="translate(630 268)">
+    <rect class="box" width="200" height="54" rx="10"/>
+    <use href="#file" x="12" y="15" width="24" height="24"/>
+    <text class="name" x="46" y="25">Config</text>
+    <text class="mod" x="46" y="41">.gdcruiser.json</text>
+  </g>
+  <g transform="translate(400 268)">
+    <rect class="box" width="190" height="54" rx="10"/>
+    <use href="#terminal" x="12" y="15" width="24" height="24"/>
+    <text class="name" x="46" y="25">Formatters</text>
+    <text class="mod" x="46" y="41">output/</text>
+  </g>
+</svg>
