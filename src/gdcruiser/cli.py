@@ -183,10 +183,9 @@ def run(args: argparse.Namespace) -> int:
     )
     result = analyzer.analyze(detect_cycles=not args.no_cycles)
 
-    # Evaluate rules
     rule_result = None
     if config.has_rules() and not args.ignore_rules:
-        engine = RuleEngine(config, result.graph)
+        engine = RuleEngine(config, result.graph, exclude=exclude)
         rule_result = engine.check_all(cycles=result.cycles)
 
         if args.verbose:

@@ -46,7 +46,7 @@ Patterns are Python regexes matched with `re.search` against the `res://` path, 
 matches `res://scenes/ui/menu.gd`. An empty `from` or `to` matches every module.
 
 `options.exclude` is a list of regexes. Matching files are left out of the analysis, and rules
-skip dependencies that point at them. `--exclude` on the command line only does the first.
+skip dependencies that point at them. `--exclude` on the command line does both.
 
 ## Examples
 
