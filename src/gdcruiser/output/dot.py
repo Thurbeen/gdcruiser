@@ -21,22 +21,20 @@ class DotFormatter:
 
         cycle_nodes = cycle_node_set(result)
 
-        # Node declarations
         for module in result.graph.all_modules():
             node_id = self._node_id(module.path)
-            label = short_path(module.path)
+            label = escape_dot_label(short_path(module.path))
             if module.class_name:
-                label = f"{module.class_name}\\n{label}"
+                label = f"{escape_dot_label(module.class_name)}\\n{label}"
 
             style = ""
             if module.path in cycle_nodes:
                 style = ', style=filled, fillcolor="#ffcccc"'
 
-            lines.append(f'    {node_id} [label="{escape_dot_label(label)}"{style}];')
+            lines.append(f'    {node_id} [label="{label}"{style}];')
 
         lines.append("")
 
-        # Edge declarations
         for module in result.graph.all_modules():
             source_id = self._node_id(module.path)
             for dep in module.dependencies:
@@ -52,7 +50,6 @@ class DotFormatter:
                     attrs.append("style=dashed")
                     attrs.append('color="red"')
 
-                # Check if this edge is part of a cycle
                 if module.path in cycle_nodes and dep.target in cycle_nodes:
                     attrs.append('color="red"')
                     attrs.append("penwidth=2")
