@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+  <title id="title">A dependency graph found by gdcruiser</title>
+  <desc id="desc">Part of the test fixtures. game_manager.gd preloads player.tscn, loads config.gd and uses Player. player.tscn attaches player.gd. Player extends BaseEntity and preloads Inventory. Enemy extends BaseEntity and uses Player. CycleA and CycleB preload each other, a cycle drawn in red.</desc>
+  <style>
+    .box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .gd { fill: #0969da; }
+    .scene { fill: #8250df; }
+    .cyc { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.6; }
+    .cycbar { fill: #cf222e; }
+    .name { fill: #1f2328; font-weight: 600; }
+    .file { fill: #57606a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+    .edge { stroke: #8c959f; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    .redge { stroke: #cf222e; stroke-width: 2.6; fill: none; marker-end: url(#rarrow); }
+    .head { fill: #8c959f; }
+    .rhead { fill: #cf222e; }
+    .lbl { fill: #57606a; font-size: 11px; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .rlbl { fill: #cf222e; font-size: 11px; font-weight: 600; text-anchor: middle; }
+    .legend { fill: #57606a; font-size: 11.5px; }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #161b22; stroke: #30363d; }
+      .gd { fill: #4493f8; }
+      .scene { fill: #ab7df8; }
+      .cyc { fill: #2d1517; stroke: #f85149; }
+      .cycbar { fill: #f85149; }
+      .name { fill: #e6edf3; }
+      .file, .lbl, .legend { fill: #9198a1; }
+      .lbl { stroke: #0d1117; }
+      .edge { stroke: #6e7681; }
+      .head { fill: #6e7681; }
+      .redge { stroke: #f85149; }
+      .rhead, .rlbl { fill: #f85149; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="rarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="rhead" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <path class="edge" d="M95 60 V30 H495 V58"/>
+  <text class="lbl" x="295" y="34">uses</text>
+  <path class="edge" d="M170 85 H218"/>
+  <text class="lbl" x="194" y="79">preload</text>
+  <path class="edge" d="M95 110 V165 H218"/>
+  <text class="lbl" x="150" y="159">load</text>
+  <path class="edge" d="M370 85 H418"/>
+  <text class="lbl" x="394" y="79">script</text>
+  <path class="edge" d="M570 85 H618"/>
+  <text class="lbl" x="594" y="79">preload</text>
+  <path class="edge" d="M545 110 V140 C545 165 570 165 595 165 H618"/>
+  <text class="lbl" x="585" y="158">extends</text>
+  <path class="edge" d="M480 240 V112"/>
+  <text class="lbl" x="480" y="182">uses</text>
+  <path class="edge" d="M570 265 H695 V192"/>
+  <text class="lbl" x="632" y="259">extends</text>
+  <path class="redge" d="M170 255 H217"/>
+  <path class="redge" d="M220 275 H173"/>
+  <text class="rlbl" x="195" y="247">preload</text>
+
+  <g transform="translate(20 60)">
+    <rect class="box" width="150" height="50" rx="8"/>
+    <rect class="gd" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="file" x="16" y="30">game_manager.gd</text>
+  </g>
+  <g transform="translate(220 60)">
+    <rect class="box" width="150" height="50" rx="8"/>
+    <rect class="scene" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="file" x="16" y="30">player.tscn</text>
+  </g>
+  <g transform="translate(420 60)">
+    <rect class="box" width="150" height="50" rx="8"/>
+    <rect class="gd" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="name" x="16" y="22">Player</text>
+    <text class="file" x="16" y="39">player.gd</text>
+  </g>
+  <g transform="translate(620 60)">
+    <rect class="box" width="150" height="50" rx="8"/>
+    <rect class="gd" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="name" x="16" y="22">Inventory</text>
+    <text class="file" x="16" y="39">inventory.gd</text>
+  </g>
+  <g transform="translate(220 140)">
+    <rect class="box" width="150" height="50" rx="8"/>
+    <rect class="gd" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="file" x="16" y="30">config.gd</text>
+  </g>
+  <g transform="translate(620 140)">
+    <rect class="box" width="150" height="50" rx="8"/>
+    <rect class="gd" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="name" x="16" y="22">BaseEntity</text>
+    <text class="file" x="16" y="39">base_entity.gd</text>
+  </g>
+  <g transform="translate(420 240)">
+    <rect class="box" width="150" height="50" rx="8"/>
+    <rect class="gd" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="name" x="16" y="22">Enemy</text>
+    <text class="file" x="16" y="39">enemy.gd</text>
+  </g>
+  <g transform="translate(20 240)">
+    <rect class="cyc" width="150" height="50" rx="8"/>
+    <rect class="cycbar" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="name" x="16" y="22">CycleA</text>
+    <text class="file" x="16" y="39">cycle_a.gd</text>
+  </g>
+  <g transform="translate(220 240)">
+    <rect class="cyc" width="150" height="50" rx="8"/>
+    <rect class="cycbar" x="0" y="8" width="3.5" height="34" rx="1.5"/>
+    <text class="name" x="16" y="22">CycleB</text>
+    <text class="file" x="16" y="39">cycle_b.gd</text>
+  </g>
+
+  <g transform="translate(20 322)">
+    <rect class="gd" x="0" y="-10" width="3.5" height="13" rx="1.5"/>
+    <text class="legend" x="10" y="0">script</text>
+    <rect class="scene" x="66" y="-10" width="3.5" height="13" rx="1.5"/>
+    <text class="legend" x="76" y="0">scene</text>
+    <path class="edge" d="M134 -4 H166"/>
+    <text class="legend" x="174" y="0">dependency</text>
+    <path class="redge" d="M262 -4 H294"/>
+    <text class="legend" x="302" y="0">circular dependency</text>
+    <text class="legend" x="440" y="0"><tspan class="name" font-size="11.5">Bold</tspan> = class_name</text>
+  </g>
+</svg>
