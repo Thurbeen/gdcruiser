@@ -38,3 +38,11 @@ def test_circular_rule_reports_nothing_on_an_acyclic_graph(tmp_path, capsys):
 
     assert json.loads(out)["rules"]["violations"] == []
     assert code == 0
+
+
+def test_dot_label_joins_class_name_and_path_with_a_dot_newline(tmp_path, capsys):
+    project = _project(tmp_path, {"player.gd": "class_name Player\nextends Node\n"})
+
+    _, out = _run(capsys, str(project), "-f", "dot")
+
+    assert '[label="Player\\nplayer.gd"]' in out

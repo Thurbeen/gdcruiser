@@ -89,8 +89,8 @@ digraph dependencies {
     node [shape=box, fontname="monospace"];
     edge [fontname="monospace", fontsize=10];
 
-    "res://player.gd" [label="Player\\nplayer.gd"];
-    "res://base_entity.gd" [label="BaseEntity\\nbase_entity.gd"];
+    "res://player.gd" [label="Player\nplayer.gd"];
+    "res://base_entity.gd" [label="BaseEntity\nbase_entity.gd"];
 
     "res://player.gd" -> "res://base_entity.gd" [label="extends"];
 }
